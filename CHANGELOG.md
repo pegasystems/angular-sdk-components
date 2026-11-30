@@ -19,6 +19,9 @@
 *   **Fixed `Multiselect` not sending page instructions for values that were already selected, which caused the save request to differ from Constellation.**
       * Github: [PR-664](https://github.com/pegasystems/angular-sdk-components/pull/664)
 
+*   **Fixed a required `Multiselect` not showing the "Cannot be blank" validation message when the last selected item was removed. The field now runs Pega validation after each selection change, as in Constellation, and shows the error message under the field.**
+      * Github: [PR-670](https://github.com/pegasystems/angular-sdk-components/pull/670)
+
 *   **Fixed field groups ignoring the list's `uniqueField` (for example, `.EmbedListUUID__`). New rows now get a unique ID, and the page instructions match Constellation.**
       * Github: [PR-664](https://github.com/pegasystems/angular-sdk-components/pull/664)
 ---
