@@ -10,6 +10,7 @@ import {
   Output,
   SimpleChanges,
   ViewChild,
+  forwardRef,
   ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -24,6 +25,8 @@ import Placeholder from '@tiptap/extension-placeholder';
 import Image from '@tiptap/extension-image';
 import Link from '@tiptap/extension-link';
 
+import { ComponentMapperComponent } from '../../../_bridge/component-mapper/component-mapper.component';
+
 type BlockType = 'paragraph' | 'h1' | 'h2' | 'h3';
 
 @Component({
@@ -31,7 +34,15 @@ type BlockType = 'paragraph' | 'h1' | 'h2' | 'h3';
   templateUrl: './rich-text-editor.component.html',
   styleUrls: ['./rich-text-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatSelectModule]
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatSelectModule,
+    forwardRef(() => ComponentMapperComponent)
+  ]
 })
 export class RichTextEditorComponent implements OnChanges, AfterViewInit, OnDestroy {
   @Input() placeholder;
@@ -43,6 +54,7 @@ export class RichTextEditorComponent implements OnChanges, AfterViewInit, OnDest
   @Input() info;
   @Input() error;
   @Input() testId;
+  @Input() additionalInfo;
 
   @Output() onBlur: EventEmitter<any> = new EventEmitter();
   @Output() onChange: EventEmitter<any> = new EventEmitter();

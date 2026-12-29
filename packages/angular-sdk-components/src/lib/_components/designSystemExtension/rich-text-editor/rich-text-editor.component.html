@@ -1,5 +1,6 @@
 <div [attr.data-test-id]="testId">
   <label [ngClass]="{ 'label-required': required === true }" class="rich-text-label">{{ label }}</label>
+  <component-mapper *ngIf="additionalInfo" name="AdditionalInfo" [props]="{ content: additionalInfo, label, inline: true }"></component-mapper>
 
   <div class="rich-text-editor" *ngIf="!readonly">
     <div class="tiptap-container" [class.disabled]="disabled" [class.tiptap-container-invalid]="showError">

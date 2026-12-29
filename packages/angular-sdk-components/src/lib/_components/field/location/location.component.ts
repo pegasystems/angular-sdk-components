@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, forwardRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -13,6 +13,7 @@ import { debounceTime, from, of, switchMap } from 'rxjs';
 import { FieldBase } from '../field.base';
 import { FieldWarningDirective } from '../../../_directives/field-warning.directive';
 import { GoogleMapsLoaderService } from '../../../_services/google-maps-loader.service';
+import { ComponentMapperComponent } from '../../../_bridge/component-mapper/component-mapper.component';
 import { handleEvent } from '../../../_helpers/event-util';
 
 import { PConnFieldProps } from '../../../_types/PConnProps.interface';
@@ -36,7 +37,8 @@ interface LocationProps extends PConnFieldProps {
     MatInputModule,
     MatProgressSpinnerModule,
     ReactiveFormsModule,
-    FieldWarningDirective
+    FieldWarningDirective,
+    forwardRef(() => ComponentMapperComponent)
   ],
   templateUrl: './location.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -97,6 +99,10 @@ export class LocationComponent extends FieldBase {
 
     this.valueProp = this.pConn$.getStateProps().value;
     this.coordinatesProp = this.pConn$.getStateProps().coordinates;
+
+    // The value is bound to a property inside the location page, while the help is configured on the location field itself
+    const locationProp = (this.valueProp ?? '').substring(0, (this.valueProp ?? '').lastIndexOf('.'));
+    this.updateAdditionalInfo(this.configProps$, locationProp);
   }
 
   onOptionSelected(event: any) {

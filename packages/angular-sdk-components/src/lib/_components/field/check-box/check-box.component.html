@@ -15,6 +15,11 @@
           <label class="mat-form-field-label psdk-label-readonly" [ngClass]="{ 'label-required': bRequired$ && selectionMode === 'multi' }">
             {{ label$ }}</label
           >
+          <component-mapper
+            *ngIf="additionalInfo$ && selectionMode === 'multi'"
+            name="AdditionalInfo"
+            [props]="{ content: additionalInfo$, label: label$, inline: true }"
+          ></component-mapper>
         </span>
       </div>
       <div *ngIf="selectionMode === 'multi'; else single">
@@ -42,6 +47,11 @@
           (blur)="fieldOnBlur($event)"
           ><span [ngClass]="{ 'label-required': bRequired$ }">{{ caption$ }}</span></mat-checkbox
         >
+        <component-mapper
+          *ngIf="additionalInfo$"
+          name="AdditionalInfo"
+          [props]="{ content: additionalInfo$, label: caption$ || label$, inline: true }"
+        ></component-mapper>
         <p *ngIf="helperText && !(fieldControl.invalid && (fieldControl.touched || fieldControl.dirty))" [appFieldWarning]="bFieldMessageVisible$">
           {{ helperText }}
         </p>
@@ -54,7 +64,14 @@
   <component-mapper *ngIf="bVisible$ !== false" name="Text" [props]="{ pConn$, formatAs$: 'text' }"></component-mapper>
 </ng-template>
 <ng-template #cardMode>
-  <h4>{{ label$ }}</h4>
+  <div class="psdk-label-with-info">
+    <h4>{{ label$ }}</h4>
+    <component-mapper
+      *ngIf="additionalInfo$"
+      name="AdditionalInfo"
+      [props]="{ content: additionalInfo$, label: label$, inline: true }"
+    ></component-mapper>
+  </div>
   <div>
     <component-mapper name="SelectableCard" [props]="{ pConn$: pConn$, type: 'checkbox' }" [parent]="this"></component-mapper>
   </div>

@@ -2,6 +2,7 @@ import { Directive, inject, Input, OnDestroy, OnInit, ChangeDetectorRef } from '
 import { FormControl, FormGroup, ValidatorFn } from '@angular/forms';
 
 import { AngularPConnectData, AngularPConnectService } from '../../_bridge/angular-pconnect';
+import { AdditionalInfoConfig, getAdditionalInfoContent } from '../../_helpers/additional-info-utils';
 import { Utils } from '../../_helpers/utils';
 import type { PConnFieldProps } from '../../_types/PConnProps.interface';
 
@@ -35,6 +36,7 @@ export class FieldBase implements OnInit, OnDestroy {
   displayMode$ = '';
   bFieldMessageVisible$ = false;
   fieldMessage = '';
+  additionalInfo$ = '';
 
   private defaultHelperText = '';
 
@@ -120,6 +122,7 @@ export class FieldBase implements OnInit, OnDestroy {
     this.fieldControl[this.bDisabled$ ? 'disable' : 'enable']();
 
     this.updateFieldMessage(configProps);
+    this.updateAdditionalInfo(configProps);
 
     // Display error message if validation message exists
     this.displayValidationMessage();
@@ -138,6 +141,16 @@ export class FieldBase implements OnInit, OnDestroy {
     this.bFieldMessageVisible$ = shouldShowFieldMessage;
     this.fieldMessage = shouldShowFieldMessage ? (messageConfig.content ?? '') : '';
     this.updateHelperText();
+  }
+
+  /**
+   * Updates the contextual help shown for the field.
+   *
+   * @param configProps The resolved field configuration, with any overrides specific to the field.
+   * @param propName The property the help is configured on, when it isn't the property the field is bound to.
+   */
+  protected updateAdditionalInfo(configProps: AdditionalInfoConfig, propName?: string): void {
+    this.additionalInfo$ = getAdditionalInfoContent(this.pConn$, configProps, propName);
   }
 
   /**

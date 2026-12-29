@@ -36,6 +36,12 @@
         {{ option }}
       </mat-option>
     </mat-autocomplete>
+    <component-mapper
+      *ngIf="additionalInfo$"
+      matSuffix
+      name="AdditionalInfo"
+      [props]="{ content: additionalInfo$, label: label$ }"
+    ></component-mapper>
   </mat-form-field>
   <!-- Google map -->
   <div *ngIf="showMap" class="map-wrapper">

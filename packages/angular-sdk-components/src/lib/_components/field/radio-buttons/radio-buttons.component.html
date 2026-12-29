@@ -9,8 +9,15 @@
 </div>
 <ng-template #noDisplayMode>
   <div [formGroup]="formGroup$" *ngIf="bVisible$">
-    <mat-form-field class="psdk-radio-form" subscriptSizing="dynamic">
-      <mat-label>{{ label$ }}</mat-label>
+    <mat-form-field class="psdk-radio-form" [class.psdk-radio-form-with-info]="additionalInfo$" subscriptSizing="dynamic">
+      <mat-label>
+        <span class="psdk-radio-label">{{ label$ }}</span>
+        <component-mapper
+          *ngIf="additionalInfo$"
+          name="AdditionalInfo"
+          [props]="{ content: additionalInfo$, label: label$, inline: true }"
+        ></component-mapper>
+      </mat-label>
       <input matInput [placeholder]="placeholder" style="display: none" [required]="bRequired$" />
       <mat-radio-group
         [value]="value$"
@@ -36,7 +43,14 @@
   </div>
 </ng-template>
 <ng-template #cardMode>
-  <h4>{{ label$ }}</h4>
+  <div class="psdk-label-with-info">
+    <h4>{{ label$ }}</h4>
+    <component-mapper
+      *ngIf="additionalInfo$"
+      name="AdditionalInfo"
+      [props]="{ content: additionalInfo$, label: label$, inline: true }"
+    ></component-mapper>
+  </div>
   <div>
     <component-mapper name="SelectableCard" [props]="{ pConn$: pConn$, type: 'radio' }" [parent]="this"></component-mapper>
   </div>

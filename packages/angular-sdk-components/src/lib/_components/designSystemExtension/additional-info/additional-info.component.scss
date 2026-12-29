@@ -1,0 +1,85 @@
+// Only next to a label. In a mat-form-field suffix the button has to share the baseline of the field's other icon buttons.
+:host(.psdk-additional-info-inline-host) {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.psdk-additional-info-trigger {
+  color: var(--mat-sys-on-surface-variant);
+
+  &.psdk-additional-info-inline {
+    // Without the 48px touch target, which would cover the neighbouring options
+    --mat-icon-button-touch-target-display: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: -4px 0 -4px 4px;
+    padding: 5px;
+
+    .mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+      line-height: 18px;
+    }
+  }
+}
+
+.psdk-additional-info-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 20rem;
+  max-width: calc(100vw - 1rem);
+  max-height: min(25rem, calc(100vh - 1rem));
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--mat-sys-surface-container, #fff);
+  color: var(--mat-sys-on-surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.psdk-additional-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px 16px;
+}
+
+.psdk-additional-info-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.psdk-additional-info-content {
+  padding: 0 16px 16px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  // The content is injected HTML, so it doesn't get this component's scoping attribute
+  ::ng-deep {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--mat-sys-primary);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+}

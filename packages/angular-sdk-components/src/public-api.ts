@@ -119,6 +119,7 @@ export * from './lib/_components/widget/list-utility/list-utility.component';
 export * from './lib/_components/widget/todo/todo.component';
 export * from './lib/_components/widget/utility/utility.component';
 
+export * from './lib/_components/designSystemExtension/additional-info/additional-info.component';
 export * from './lib/_components/designSystemExtension/alert/alert.component';
 export * from './lib/_components/designSystemExtension/alert-banner/alert-banner.component';
 export * from './lib/_components/designSystemExtension/case-create-stage/case-create-stage.component';
@@ -142,6 +143,7 @@ export * from './lib/_services/google-maps-loader.service';
 export * from './lib/_services/server-config.service';
 export * from './lib/_services/data-reference-advanced-search.service';
 
+export * from './lib/_helpers/additional-info-utils';
 export * from './lib/_helpers/case-utils';
 export * from './lib/_helpers/common';
 export * from './lib/_helpers/createstage-utils';

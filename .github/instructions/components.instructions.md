@@ -111,10 +111,17 @@ export class TextInputComponent extends FieldBase {
 - `pConn$` and `formGroup$` `@Input()` properties
 - `angularPConnect` service injection (store subscription)
 - `fieldControl` — reactive form control
-- `value$`, `label$`, `bVisible$`, `bRequired$`, `bReadonly$`, `bDisabled$`, `displayMode$`, `helperText`, `placeholder`, `testId`
+- `value$`, `label$`, `bVisible$`, `bRequired$`, `bReadonly$`, `bDisabled$`, `displayMode$`, `helperText`, `placeholder`, `testId`, `additionalInfo$`
 - `updateComponentCommonProperties(configProps)` — extracts common props and updates booleans
 - `actionsApi` — from `pConn$.getActionsApi()`
 - `propName` — from `pConn$.getStateProps().value`
+
+### Contextual help
+`additionalInfo$` holds the field's help text (plain text or HTML), or `''` when there is none or the field is disabled or has no visible label. Render it with the `AdditionalInfo` component: as the last `matSuffix` of the `mat-form-field`, or with `inline: true` next to the label when the field has no suffix area (Checkbox, RadioButtons, RichText, read-only Text).
+
+```html
+<component-mapper *ngIf="additionalInfo$" matSuffix name="AdditionalInfo" [props]="{ content: additionalInfo$, label: label$ }"></component-mapper>
+```
 
 ### Exceptions
 - **CancelAlert** — modal dialog, not a standard field
@@ -293,6 +300,7 @@ DSE components:
 
 ### Key DSE components and their consumers
 - **FieldGroup** — labeled, collapsible field container (used by Details templates)
+- **AdditionalInfo** — info button that opens a field's contextual help in a popover
 - **AlertBanner** — alert messages with severity variants
 - **Banner** — hero banner with background image
 - **CaseCreateStage** — case creation stage indicator

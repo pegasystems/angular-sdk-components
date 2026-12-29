@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, forwardRef, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatChipsModule } from '@angular/material/chips';
@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 
 import { FieldBase } from '../field.base';
+import { ComponentMapperComponent } from '../../../_bridge/component-mapper/component-mapper.component';
 import { doSearch, getDisplayFieldsMetaData, getGroupDataForItemsTree, preProcessColumns, setValuesToPropertyList } from './utils';
 import { deleteInstruction, insertInstruction, updateNewInstructions } from '../../../_helpers/instructions-utils';
 import { handleEvent } from '../../../_helpers/event-util';
@@ -28,7 +29,8 @@ import { handleEvent } from '../../../_helpers/event-util';
     MatOptionModule,
     MatCheckboxModule,
     MatIconModule,
-    MatChipsModule
+    MatChipsModule,
+    forwardRef(() => ComponentMapperComponent)
   ]
 })
 export class MultiselectComponent extends FieldBase {

@@ -110,6 +110,7 @@ import { QuickCreateComponent } from '../../_components/widget/quick-create/quic
 import { TodoComponent } from '../../_components/widget/todo/todo.component';
 
 // Design System components
+import { AdditionalInfoComponent } from '../../_components/designSystemExtension/additional-info/additional-info.component';
 import { AlertBannerComponent } from '../../_components/designSystemExtension/alert-banner/alert-banner.component';
 import { AlertComponent } from '../../_components/designSystemExtension/alert/alert.component';
 import { BannerComponent } from '../../_components/designSystemExtension/banner/banner.component';
@@ -135,6 +136,7 @@ import { WssQuickCreateComponent } from '../../_components/designSystemExtension
 //  Also, note that "Checkbox" component is named/exported as CheckboxComponent
 
 const pegaSdkComponentMap = {
+  AdditionalInfo: AdditionalInfoComponent,
   AdvancedSearch: AdvancedSearchComponent,
   ActionButtons: ActionButtonsComponent,
   Alert: AlertComponent,

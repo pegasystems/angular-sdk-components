@@ -39,3 +39,34 @@
 .psdk-radio-form ::ng-deep .mat-form-field-label {
   top: 0em;
 }
+
+.psdk-label-with-info {
+  display: flex;
+  align-items: center;
+}
+
+// Keeps the info button visible next to a long label, and after the required marker
+.psdk-radio-form-with-info {
+  ::ng-deep .mat-mdc-floating-label {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 28px;
+    max-width: calc(100% - 16px);
+  }
+
+  mat-label {
+    display: contents;
+
+    component-mapper {
+      flex-shrink: 0;
+      order: 1;
+    }
+  }
+
+  .psdk-radio-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
