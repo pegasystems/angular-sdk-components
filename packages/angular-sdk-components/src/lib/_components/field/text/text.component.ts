@@ -6,6 +6,7 @@ import { Utils } from '../../../_helpers/utils';
 import { ComponentMapperComponent } from '../../../_bridge/component-mapper/component-mapper.component';
 import { PConnFieldProps } from '../../../_types/PConnProps.interface';
 import { format } from '../../../_helpers/formatters';
+import { getAdditionalInfoContent } from '../../../_helpers/additional-info-utils';
 
 interface TextProps extends PConnFieldProps {
   // If any, enter additional props that only exist on Text here
@@ -39,6 +40,7 @@ export class TextComponent implements OnInit, OnDestroy {
   formattedValue$: string;
   format$ = 'text';
   formattedUrl$ = '';
+  additionalInfo$ = '';
 
   constructor(
     private angularPConnect: AngularPConnectService,
@@ -86,6 +88,7 @@ export class TextComponent implements OnInit, OnDestroy {
 
     this.label$ = this.configProps$.label;
     this.displayMode$ = this.configProps$.displayMode;
+    this.additionalInfo$ = getAdditionalInfoContent(this.pConn$, this.configProps$);
 
     // TDB - get formats
     switch (this.formatAs$) {

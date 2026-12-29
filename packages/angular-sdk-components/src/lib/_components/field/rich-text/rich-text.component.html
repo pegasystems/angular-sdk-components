@@ -7,7 +7,18 @@
     <div *ngIf="bVisible$">
       <component-mapper
         name="RichTextEditor"
-        [props]="{ placeholder, required: bRequired$, disabled: bDisabled$, label: label$, readonly: false, error, info, testId, value: value$ }"
+        [props]="{
+          placeholder,
+          required: bRequired$,
+          disabled: bDisabled$,
+          label: label$,
+          readonly: false,
+          error,
+          info,
+          testId,
+          value: value$,
+          additionalInfo: additionalInfo$
+        }"
         [parent]="this"
         [outputEvents]="{ onBlur: fieldOnBlur, onChange: fieldOnChange }"
       ></component-mapper>
@@ -17,6 +28,10 @@
 
 <ng-template #noEdit>
   <div *ngIf="bVisible$ !== false">
-    <component-mapper name="RichTextEditor" [props]="{ label: label$, value: value$, readonly: true, testId }" [parent]="this"></component-mapper>
+    <component-mapper
+      name="RichTextEditor"
+      [props]="{ label: label$, value: value$, readonly: true, testId, additionalInfo: additionalInfo$ }"
+      [parent]="this"
+    ></component-mapper>
   </div>
 </ng-template>

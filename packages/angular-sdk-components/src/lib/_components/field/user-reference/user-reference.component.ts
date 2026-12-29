@@ -13,6 +13,7 @@ import { FieldWarningDirective } from '../../../_directives/field-warning.direct
 import { PConnFieldProps } from '../../../_types/PConnProps.interface';
 import { map, Observable, startWith } from 'rxjs';
 import { handleEvent } from '../../../_helpers/event-util';
+import { getAdditionalInfoContent } from '../../../_helpers/additional-info-utils';
 
 const OPERATORS_DP = 'D_pyGetOperatorsForCurrentApplication';
 const DROPDOWN_LIST = 'Drop-down list';
@@ -62,6 +63,7 @@ export class UserReferenceComponent implements OnInit, OnDestroy {
   displayAs$?: string;
   testId: string;
   helperText: string;
+  additionalInfo$ = '';
   placeholder: string;
   displayMode$?: string;
   filteredOptions: Observable<any[]>;
@@ -184,6 +186,7 @@ export class UserReferenceComponent implements OnInit, OnDestroy {
 
     this.actionsApi = this.pConn$.getActionsApi();
     this.propName = this.pConn$.getStateProps().value;
+    this.additionalInfo$ = getAdditionalInfoContent(this.pConn$, props);
 
     this.userID$ = this.utils.getUserId(value);
 

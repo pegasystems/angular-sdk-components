@@ -6,6 +6,10 @@ export interface FieldMessageConfig {
   visibility?: boolean;
 }
 
+export interface FieldAdditionalInfo {
+  content?: string;
+}
+
 export interface PConnFieldProps {
   label: string;
   required: boolean;
@@ -24,4 +28,7 @@ export interface PConnFieldProps {
   visibility?: boolean;
   showFieldMessage?: boolean;
   messageConfig?: FieldMessageConfig;
+  // Contextual help supplied by a parent, such as a data reference
+  additionalInfo?: FieldAdditionalInfo;
+  getAdditionalInfo?: () => FieldAdditionalInfo | undefined;
 }

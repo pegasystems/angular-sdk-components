@@ -1,0 +1,38 @@
+<button
+  mat-icon-button
+  cdkOverlayOrigin
+  #trigger
+  #origin="cdkOverlayOrigin"
+  type="button"
+  class="psdk-additional-info-trigger"
+  [class.psdk-additional-info-inline]="inline"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="isOpen"
+  [attr.aria-label]="label ? heading + ' - ' + label : heading"
+  (click)="toggle($event)"
+>
+  <mat-icon>info_outline</mat-icon>
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayViewportMargin]="8"
+  [cdkConnectedOverlayDisableClose]="true"
+  (overlayOutsideClick)="onOutsideClick($event)"
+  (overlayKeydown)="onKeydown($event)"
+  (detach)="isOpen = false"
+>
+  <div #panel class="psdk-additional-info-panel" role="dialog" tabindex="-1" cdkTrapFocus [attr.aria-labelledby]="headingId">
+    <div class="psdk-additional-info-header">
+      <h2 class="psdk-additional-info-heading" [id]="headingId">{{ heading }}</h2>
+      <button mat-icon-button type="button" class="psdk-additional-info-close" [attr.aria-label]="closeLabel" (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="psdk-additional-info-content" [innerHTML]="content"></div>
+  </div>
+</ng-template>

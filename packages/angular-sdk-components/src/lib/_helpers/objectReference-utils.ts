@@ -209,7 +209,7 @@ export function generateDetailsDisplay({ isCaseType, fieldForDisplay, fieldNameF
 }
 
 export function getAdditionalInfo(pConn, propertyName) {
-  const parentFieldMetadata = pConn.getFieldMetadata(getDataRelationshipContextFromKey(propertyName));
+  const parentFieldMetadata = pConn.getFieldMetadata(propertyName ? getDataRelationshipContextFromKey(propertyName) : '');
   return parentFieldMetadata?.additionalInformation
     ? {
         content: parentFieldMetadata.additionalInformation

@@ -32,6 +32,12 @@
         </div>
         <mat-hint *ngIf="helperText" [appFieldWarning]="bFieldMessageVisible$">{{ helperText }}</mat-hint>
         <mat-error *ngIf="fieldControl.invalid">{{ getErrorMessage() }}</mat-error>
+        <component-mapper
+          *ngIf="additionalInfo$"
+          matSuffix
+          name="AdditionalInfo"
+          [props]="{ content: additionalInfo$, label: label$ }"
+        ></component-mapper>
       </mat-form-field>
     </div>
   </div>

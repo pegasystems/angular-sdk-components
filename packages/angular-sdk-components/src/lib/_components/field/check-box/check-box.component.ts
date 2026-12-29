@@ -119,6 +119,15 @@ export class CheckBoxComponent extends FieldBase implements OnInit, OnDestroy {
       this.falseLabel$ = this.configProps$.falseLabel || 'No';
 
       this.isChecked$ = this.value$ === 'true' || this.value$ == true;
+
+      if (this.variant !== 'card') {
+        // The help sits next to the caption, which stays visible when the field label is hidden
+        this.updateAdditionalInfo({
+          ...this.configProps$,
+          label: this.caption$ || this.label$,
+          hideLabel: false
+        });
+      }
     }
   }
 

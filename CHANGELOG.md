@@ -9,6 +9,9 @@
 
 ## Non Breaking changes
 
+### **Features**
+*   **Added support for field contextual help (Additional information) in field components. An info icon on the field opens the help text in a popover, as in Constellation. The popover can be replaced by overriding the `AdditionalInfo` component.**
+
 ### **Bug fixes**
 *   **Fixed Dropdown labels not displaying the selected value after a lookup data page call.**
     * Github: [PR-623](https://github.com/pegasystems/angular-sdk-components/pull/623)

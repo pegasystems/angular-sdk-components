@@ -19,6 +19,12 @@
             {{ getErrorMessage() }}
           </mat-error>
           <mat-hint *ngIf="helperText" [appFieldWarning]="bFieldMessageVisible$">{{ helperText }}</mat-hint>
+          <component-mapper
+            *ngIf="additionalInfo$"
+            matSuffix
+            name="AdditionalInfo"
+            [props]="{ content: additionalInfo$, label: label$ }"
+          ></component-mapper>
         </mat-form-field>
       </div>
       <div [formGroup]="formGroup$" *ngIf="type === 'searchbox'">
@@ -42,6 +48,12 @@
             {{ getErrorMessage() }}
           </mat-error>
           <mat-hint *ngIf="helperText" [appFieldWarning]="bFieldMessageVisible$">{{ helperText }}</mat-hint>
+          <component-mapper
+            *ngIf="additionalInfo$"
+            matSuffix
+            name="AdditionalInfo"
+            [props]="{ content: additionalInfo$, label: label$ }"
+          ></component-mapper>
         </mat-form-field>
       </div>
     </div>
