@@ -11,6 +11,10 @@
       * Github: [PR-660](https://github.com/pegasystems/angular-sdk-components/pull/660)
 *   **Fixed a required `Multiselect` not showing the "Cannot be blank" validation message when the last selected item was removed. The field now runs Pega validation after each selection change, as in Constellation, and shows the error message under the field.**
       * Github: [PR-669](https://github.com/pegasystems/angular-sdk-components/pull/669)
+*   **Fixed `Dropdown` showing untranslated option labels and display value when the options come from a data page. The component now reads the field's data page metadata (including `propertyForDisplayText`) without resolving it again, so translations are found under the data page's locale rule.**
+      * Github: [PR-678](https://github.com/pegasystems/angular-sdk-components/pull/678)
+*   **Fixed `AutoComplete` showing untranslated option labels when the options come from a data page. Option labels are now translated using the data page's locale rule, and typing in the field filters on the translated text.**
+      * Github: [PR-678](https://github.com/pegasystems/angular-sdk-components/pull/678)
 ---
 
 ### **Dependencies & Infrastructure**

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { interval } from 'rxjs';
 import { AngularPConnectData, AngularPConnectService } from '../../../_bridge/angular-pconnect';
@@ -29,6 +29,8 @@ export class StagesComponent implements OnInit, OnDestroy {
   checkSvgIcon$: string;
   key: any;
   localizationService: any;
+
+  private cdRef = inject(ChangeDetectorRef);
 
   constructor(
     private angularPConnect: AngularPConnectService,
@@ -79,6 +81,8 @@ export class StagesComponent implements OnInit, OnDestroy {
       if (arStages != null) {
         this.arStageResults$ = arStages;
         this.lastStage$ = this.arStageResults$[this.arStageResults$.length - 1];
+        // Updated outside change detection (timer), so notify Angular (required with zoneless)
+        this.cdRef.markForCheck();
       }
     });
   }
