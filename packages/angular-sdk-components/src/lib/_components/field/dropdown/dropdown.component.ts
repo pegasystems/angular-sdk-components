@@ -104,6 +104,14 @@ export class DropdownComponent extends FieldBase implements OnInit, OnDestroy {
     // Resolve configuration properties
     this.configProps$ = this.pConn$.resolveConfigProps(this.pConn$.getConfigProps()) as DropdownProps;
 
+    // Use unresolved field metadata: resolving it again turns datasource.propertyForDisplayText/propertyForValue
+    // ("@P .X" refs to data page columns) into undefined, which breaks the data page locale lookup for options
+    const statePropName = this.pConn$.getStateProps().value;
+    const rawFieldMetadata = statePropName ? this.pConn$.getFieldMetadata(statePropName.replace(/^\./, '')) : undefined;
+    if (rawFieldMetadata) {
+      this.configProps$.fieldMetadata = rawFieldMetadata;
+    }
+
     // Update component common properties
     this.updateComponentCommonProperties(this.configProps$);
 
@@ -233,10 +241,9 @@ export class DropdownComponent extends FieldBase implements OnInit, OnDestroy {
   }
 
   getLocalizedOptionValue(opt: IOption) {
-    return this.pConn$.getLocalizedValue(
-      opt.value,
-      this.localePath,
-      this.pConn$.getLocaleRuleNameFromKeys(this.localeClass, this.localeContext, this.localeName)
-    );
+    if (this.localeContext === 'datapage') {
+      return this.pConn$.getLocalizationService().getLocalizedDataPage(opt.value, this.localeName, this.localePath);
+    }
+    return opt.value;
   }
 }

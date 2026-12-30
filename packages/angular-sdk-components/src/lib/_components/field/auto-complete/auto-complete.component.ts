@@ -112,7 +112,7 @@ export class AutoCompleteComponent extends FieldBase implements OnInit {
 
     if (!this.displayMode$ && this.listType !== 'associated') {
       const results = await this.dataPageService.getDataPageData(datasource, this.parameters, context);
-      this.fillOptions(results);
+      this.fillOptions(results, datasource);
     }
 
     if (value != undefined) {
@@ -154,13 +154,16 @@ export class AutoCompleteComponent extends FieldBase implements OnInit {
     return { columns, datasource };
   }
 
-  fillOptions(results: any) {
+  fillOptions(results: any, dataPageName?: string) {
     const optionsData: any[] = [];
     const displayColumn = this.getDisplayFieldsMetaData(this.columns);
+    const displayField = displayColumn.primary?.slice(displayColumn.primary.lastIndexOf('.') + 1);
+    const localizationService = this.pConn$.getLocalizationService();
     results?.forEach(element => {
+      const displayValue = element[displayColumn.primary]?.toString();
       const obj = {
         key: element[displayColumn.key] || element.pyGUID,
-        value: element[displayColumn.primary]?.toString()
+        value: typeof dataPageName === 'string' ? localizationService.getLocalizedDataPage(displayValue, dataPageName, displayField) : displayValue
       };
       optionsData.push(obj);
     });
